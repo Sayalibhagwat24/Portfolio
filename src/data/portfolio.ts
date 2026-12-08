@@ -14,6 +14,9 @@
 /** Placeholder icon shown on a project card until a real screenshot exists. */
 export type ProjectIcon = "atom" | "leaf" | "car" | "graduation-cap" | "map-pinned" | "code";
 
+/** An extra screenshot shown in the project's detail panel. Width/height are the file's pixel size. */
+export type ProjectImage = { src: string; alt: string; width: number; height: number };
+
 export type Project = {
   /** URL-safe id, unique per project. */
   slug: string;
@@ -27,8 +30,10 @@ export type Project = {
   /** Bullet points shown in the detail panel. */
   highlights: string[];
   tags: string[];
-  /** Path inside /public, e.g. "/projects/farm-doctor.png". "" = show icon placeholder. */
+  /** Path inside /public, e.g. "/projects/farm-doctor.png" (16:9 works best). "" = show icon placeholder. */
   image: string;
+  /** Optional extra screenshots, shown in the detail panel. */
+  gallery?: ProjectImage[];
   /** Icon used for the placeholder when `image` is empty. */
   icon: ProjectIcon;
   githubUrl: string;
@@ -224,7 +229,27 @@ export const projects: Project[] = [
       "Quantum maths (gates, rotations, CNOT, measurement) covered by unit tests",
     ],
     tags: ["React", "TypeScript", "Three.js", "PostgreSQL"],
-    image: "", // TODO: add a screenshot at public/projects/quantum-virtual-lab.png and set "/projects/quantum-virtual-lab.png"
+    image: "/projects/qvl-cover.png",
+    gallery: [
+      {
+        src: "/projects/qvl-basics.png",
+        alt: "Quantum Virtual Lab: the basics — qubit, superposition, quantum gates and measurement",
+        width: 1770,
+        height: 742,
+      },
+      {
+        src: "/projects/qvl-labs.png",
+        alt: "Quantum Virtual Lab: the three-step experiment flow and the Bloch Sphere and Measurement labs",
+        width: 1770,
+        height: 898,
+      },
+      {
+        src: "/projects/qvl-about.png",
+        alt: "Quantum Virtual Lab: about the project — 2 labs, 5 guided experiments, same logic as the hardware kit",
+        width: 1770,
+        height: 554,
+      },
+    ],
     icon: "atom",
     githubUrl: "https://github.com/Infinity-ARMS/Quantum-Virtual-lab",
     liveUrl: "https://quantum-logic-and-measurement-emula.vercel.app",

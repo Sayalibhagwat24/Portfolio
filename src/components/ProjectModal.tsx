@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { Check, X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { hasText, type Project } from "@/data/portfolio";
 import { useFocusTrap } from "@/lib/useFocusTrap";
@@ -99,6 +100,26 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {hasText(project.note) && <p className="mt-6 text-sm text-muted italic">{project.note}</p>}
+
+            {project.gallery && project.gallery.length > 0 && (
+              <>
+                <h4 className="mt-8 font-mono text-xs tracking-wide text-apricot uppercase">Screenshots</h4>
+                <ul className="mt-4 space-y-4">
+                  {project.gallery.map((shot) => (
+                    <li key={shot.src} className="overflow-hidden rounded-xl border border-border">
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="(min-width: 768px) 700px, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h4 className="mt-8 font-mono text-xs tracking-wide text-apricot uppercase">Tech stack</h4>
             <Tags tags={project.tags} className="mt-4" />

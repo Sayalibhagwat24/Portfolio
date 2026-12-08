@@ -22,7 +22,7 @@ export function FeaturedProject({ project, onOpen, reverse = false, priority = f
   const ref = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["-7%", "7%"]);
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? ["0%", "0%"] : ["-3.5%", "3.5%"]);
 
   return (
     <motion.article
@@ -31,8 +31,8 @@ export function FeaturedProject({ project, onOpen, reverse = false, priority = f
       style={{ borderRadius: 28 }}
       className="group relative grid overflow-hidden border border-border bg-surface transition-[border-color,box-shadow] duration-500 hover:border-apricot hover:shadow-[0_40px_80px_-45px_var(--color-code-bg)] has-[button:focus-visible]:border-apricot has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-apricot lg:grid-cols-2"
     >
-      <div className={cn("relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:min-h-[420px]", reverse && "lg:order-2")}>
-        <motion.div style={{ y }} className="absolute -inset-y-[9%] inset-x-0">
+      <div className={cn("relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-[420px]", reverse && "lg:order-2")}>
+        <motion.div style={{ y }} className="absolute -inset-y-[4%] inset-x-0">
           <div className="absolute inset-0 transition-transform duration-700 ease-soft group-hover:scale-105">
             <ProjectVisual project={project} size="featured" sizes="(min-width: 1024px) 600px, 100vw" priority={priority} />
           </div>

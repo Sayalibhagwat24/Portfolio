@@ -43,6 +43,9 @@ Other scripts:
   highlights: ["Bullet one", "Bullet two"],
   tags: ["React", "Firebase"],
   image: "",                          // "" = icon placeholder (see below)
+  gallery: [                          // optional extra screenshots for the detail panel
+    { src: "/projects/my-app-2.png", alt: "What this shows", width: 1600, height: 900 },
+  ],
   icon: "code",                       // atom | leaf | car | graduation-cap | map-pinned | code
   githubUrl: "https://github.com/...",// "" or "TODO" hides the "View code" link
   liveUrl: "",                        // "" or "TODO" hides the "Live demo" link
