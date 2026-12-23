@@ -1,30 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Space_Mono, Syne } from "next/font/google";
 import { profile, seo } from "@/data/portfolio";
 import { introScript } from "@/lib/intro";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { IntroLoader } from "@/components/ui/IntroLoader";
-import { BackgroundBlobs } from "@/components/ui/BackgroundBlobs";
-import { CursorGlow } from "@/components/ui/CursorGlow";
+import { QuantumField } from "@/components/ui/QuantumField";
+import { CrosshairCursor } from "@/components/ui/CrosshairCursor";
+import { HudFrame } from "@/components/ui/HudFrame";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+/* Display — distinctive geometric grotesque (variable). */
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-syne",
   display: "swap",
 });
 
-const inter = Inter({
+/* Body — clean, modern, not Inter (variable). */
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+/* Mono — HUD chrome, labels, telemetry. */
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -53,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2a2f42",
+  themeColor: "#07090d",
   colorScheme: "dark",
 };
 
@@ -61,27 +64,28 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      // The inline intro script may set data-intro before hydration.
+      className={`${syne.variable} ${geist.variable} ${spaceMono.variable}`}
+      // The inline intro script may set data-intro / data-ready before hydration.
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`.intro-loader{display:none!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}pre [data-rest]{visibility:visible!important}.enter-word,.enter-up,.enter-card,.enter-pop,.enter-nav{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.intro-loader{display:none!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}.enter-word,.enter-up,.enter-card,.enter-pop,.enter-nav{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body>
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[200] -translate-y-24 rounded-full bg-apricot px-5 py-3 font-medium text-ink transition-transform duration-300 focus-visible:translate-y-0"
+          className="fixed top-3 left-3 z-[200] -translate-y-24 rounded-sm bg-apricot px-5 py-3 font-mono text-sm font-bold text-ink transition-transform duration-300 focus-visible:translate-y-0"
         >
           Skip to content
         </a>
         <SmoothScroll>
           <IntroLoader />
-          <BackgroundBlobs />
-          <CursorGlow />
+          <QuantumField />
+          <HudFrame />
+          <CrosshairCursor />
           {children}
         </SmoothScroll>
       </body>

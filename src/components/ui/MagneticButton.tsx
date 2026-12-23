@@ -8,11 +8,11 @@ import { cn } from "@/lib/cn";
 const SPRING = { stiffness: 220, damping: 16, mass: 0.4 };
 
 export const buttonStyles = {
-  base: "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[background-color,color,border-color,box-shadow] duration-300 ease-soft",
+  base: "group relative inline-flex items-center justify-center gap-2 rounded-sm font-mono font-bold transition-[background-color,color,border-color,box-shadow] duration-300 ease-soft",
   /** Default size — pass `sized={false}` and your own padding / text size to override. */
-  size: "px-6 py-3.5 text-[0.95rem]",
-  primary: "bg-apricot text-ink hover:shadow-[0_10px_30px_-12px_var(--color-apricot)]",
-  outline: "border border-border text-text hover:border-apricot hover:text-apricot",
+  size: "px-6 py-3.5 text-sm",
+  primary: "bg-apricot text-ink hover:shadow-[0_0_34px_-6px_var(--color-apricot)]",
+  outline: "border border-border text-text hover:border-apricot hover:text-apricot hover:bg-apricot/5",
 };
 
 type MagneticButtonProps = {
